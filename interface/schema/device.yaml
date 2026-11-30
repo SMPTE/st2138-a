@@ -228,10 +228,10 @@ $defs:
     description: |
       A map of top-level shared constraints
     type: object
-    patternProperties:
-      ^[a-zA-Z][a-zA-Z0-9_]{0,31}$:
-        $ref: "#/$defs/constraint"
-    additionalProperties: false
+    propertyNames:
+      $ref: "#/$defs/simple_oid"
+    additionalProperties:
+      $ref: "#/$defs/constraint"
 
   language_packs:
     title: Language Packs
@@ -272,9 +272,10 @@ $defs:
     description: |
       A map of menu groups.
     type: object
-    patternProperties:
-      ^[a-zA-Z][a-zA-Z0-9_]{0,31}$:
-        $ref: "#/$defs/menu_group"
+    propertyNames:
+      $ref: "#/$defs/simple_oid"
+    additionalProperties:
+      $ref: "#/$defs/menu_group"
   
   menu_group:
     title: Menu Group
@@ -301,10 +302,10 @@ $defs:
     description: |
       A map of menus.
     type: object
-    patternProperties:
-      ^[a-zA-Z][a-zA-Z0-9_]{0,31}$:
-        $ref: "#/$defs/menu"
-    additionalProperties: false
+    propertyNames:
+      $ref: "#/$defs/simple_oid"
+    additionalProperties:
+      $ref: "#/$defs/menu"
 
   menu:
     title: Menu
@@ -364,12 +365,11 @@ $defs:
       A map of simple_oids to parameter descriptors.
       The keys are the names of the parameters.
     type: object
-    patternProperties:
-      ^[a-zA-Z][a-zA-Z0-9_]{0,31}$:
-        # the regex on the line above should be identical to the one in #$defs/simple_oid
-        $ref: "#/$defs/param"
+    propertyNames:
+      $ref: "#/$defs/simple_oid"
+    additionalProperties:
+      $ref: "#/$defs/param"
     minProperties: 1
-    additionalProperties: false
 
   command:
     title: Schema for Catena's Command object
@@ -393,12 +393,11 @@ $defs:
       A map of simple_oids to command descriptors.
       The keys are the names of the commands.
     type: object
-    patternProperties:
-      ^[a-zA-Z][a-zA-Z0-9_]{0,31}$:
-        # the regex on the line above should be identical to the one in #$defs/simple_oid
-        $ref: "#/$defs/command"
+    propertyNames:
+      $ref: "#/$defs/simple_oid"
+    additionalProperties:
+      $ref: "#/$defs/command"
     minProperties: 1
-    additionalProperties: false
 
   polyglot_text:
     title: Polyglot Text
@@ -604,8 +603,9 @@ $defs:
       Note that the regex does not prevent the use of programming language
       keywords as simple OIDs. (class, for, etc.) which should be tested for
       and flagged as errors by code generators.
+      The name 'stream' is reserved for the REST API.
     type: string
-    pattern: ^[A-Za-z][A-Za-z0-9_]{0,30}$
+    pattern: ^(?!stream$)[A-Za-z][A-Za-z0-9_]{0,30}$
     default: ""
   
   fqoid:
@@ -1138,12 +1138,11 @@ $defs:
     title: STRUCT Fields
     description: Defines a map of string keys to values
     type: object
-    patternProperties:
-      ^[a-zA-Z]\w{0,30}$:
-        # the regex on the line above shoul be identical to the one in #$defs/simple_oid
-        $ref: "#/$defs/value"
+    propertyNames:
+      $ref: "#/$defs/simple_oid"
+    additionalProperties:
+      $ref: "#/$defs/value"
     minProperties: 1
-    additionalProperties: false
 
   apply_struct_variant:
     title: STRUCT_VARIANT specialism

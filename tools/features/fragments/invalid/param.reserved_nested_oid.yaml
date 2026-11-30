@@ -1,0 +1,7 @@
+type: STRUCT
+params:
+  parent:
+    type: STRUCT
+    params:
+      stream:
+        type: INT32
