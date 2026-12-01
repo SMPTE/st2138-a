@@ -1,0 +1,8 @@
+# This fragment tests a nested parameter with an OID similar to the reserved 'stream' OID.
+type: STRUCT
+params:
+  parent:
+    type: STRUCT
+    params:
+      streaming:
+        type: INT32

@@ -59,6 +59,42 @@ Then('they all fail validation', async function () {
     assert.strictEqual(unexpected.length, 0, `fragments validated but should have failed:\n  ${unexpected.join('\n  ')}`);
 });
 
+Given('the {string} schema', function (schemaName) {
+    this.schemaName = schemaName;
+});
+
+Given('a map value:', function (value) {
+    this.mapValue = JSON.parse(value);
+});
+
+Then('these keys have the expected validity:', async function (table) {
+    for (const { key, valid } of table.hashes()) {
+        const data = { [key]: this.mapValue };
+        const result = await st2138.validate(`file:///${this.schemaName}.test.json`, {
+            load: async () => Buffer.from(JSON.stringify(data))
+        });
+        assert.strictEqual(result.valid, valid === 'true', `${this.schemaName} key ${JSON.stringify(key)}`);
+    }
+});
+
+Then('the map rejects this value for a valid key:', async function (value) {
+    const data = { valid: JSON.parse(value) };
+    const result = await st2138.validate(`file:///${this.schemaName}.test.json`, {
+        load: async () => Buffer.from(JSON.stringify(data))
+    });
+    assert.strictEqual(result.valid, false, `${this.schemaName} accepted an invalid value`);
+});
+
+When('validated as JSON:', async function (data) {
+    this.result = await st2138.validate(`file:///${this.schemaName}.test.json`, {
+        load: async () => Buffer.from(data)
+    });
+});
+
+Then('validation is {string}', function (valid) {
+    assert.strictEqual(this.result.valid, valid === 'true');
+});
+
 When('passed to {word}', async function (func) {
     assert.strictEqual(typeof st2138[func], 'function', `function "${func}" not found in st2138`);
     this.result = await st2138[func](this.input);

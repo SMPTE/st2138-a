@@ -1,0 +1,4 @@
+# This fragment tests a device parameter with the reserved 'stream' OID.
+oid: stream
+param:
+  type: INT32
